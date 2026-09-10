@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Starting a Recycling Project</title>
+
+<style>
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        margin: 0;
+        font-family: Arial, "Noto Sans KR", sans-serif;
+        background: #f4f7f5;
+        color: #26352d;
+    }
+
+    .app {
+        max-width: 850px;
+        margin: 0 auto;
+        min-height: 100vh;
+        padding: 24px 18px 40px;
+    }
+
+    header {
+        text-align: center;
+        margin-bottom: 22px;
+    }
+
+    header h1 {
+        margin: 0 0 8px;
+        font-size: 28px;
+    }
+
+    header p {
+        margin: 0;
+        color: #65736b;
+        font-size: 15px;
+    }
+
+    .progress-area {
+        margin: 20px 0;
+    }
+
+    .progress-text {
+        display: flex;
+        justify-content: space-between;
+        font-size: 14px;
+        margin-bottom: 7px;
+        color: #647068;
+    }
+
+    .progress-bar {
+        height: 9px;
+        background: #dfe7e2;
+        border-radius: 20px;
+        overflow: hidden;
+    }
+
+    .progress-fill {
+        height: 100%;
+        width: 0%;
+        background: #4d8c68;
+        transition: width 0.3s ease;
+    }
+
+    .card {
+        background: white;
+        border-radius: 18px;
+        padding: 30px;
+        box-shadow: 0 5px 20px rgba(45, 65, 52, 0.08);
+        margin-bottom: 18px;
+    }
+
+    .sentence-number {
+        display: inline-block;
+        padding: 6px 12px;
+        border-radius: 20px;
+        background: #e8f3eb;
+        color: #397051;
+        font-size: 13px;
+        font-weight: bold;
+        margin-bottom: 18px;
+    }
+
+    .sentence {
+        font-size: 22px;
+        line-height: 1.65;
+        margin: 0 0 25px;
+        color: #1f3026;
+    }
+
+    .instruction {
+        font-size: 15px;
+        color: #68756d;
+        margin-bottom: 10px;
+    }
+
+    textarea {
+        width: 100%;
+        min-height: 125px;
+        resize: vertical;
+        border: 2px solid #d9e3dc;
+        border-radius: 12px;
+        padding: 14px;
+        font-family: inherit;
+        font-size: 16px;
+        line-height: 1.6;
+        outline: none;
+        transition: border-color 0.2s;
+    }
+
+    textarea:focus {
+        border-color: #4d8c68;
+    }
+
+    button {
+        border: none;
+        border-radius: 11px;
+        padding: 12px 20px;
+        font-family: inherit;
+        font-size: 15px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: transform 0.1s, opacity 0.2s;
+    }
+
+    button:active {
+        transform: scale(0.98);
+    }
+
+    button:disabled {
+        cursor: not-allowed;
+        opacity: 0.45;
+    }
+
+    .primary {
+        background: #4d8c68;
+        color: white;
+    }
+
+    .secondary {
+        background: #e8eee9;
+        color: #355542;
+    }
+
+    .button-row {
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+        margin-top: 16px;
+    }
+
+    .answer-box {
+        display: none;
+        margin-top: 22px;
+        padding: 20px;
+        border-radius: 13px;
+        background: #f1f7f3;
+        border-left: 5px solid #4d8c68;
+    }
+
+    .answer-box.show {
+        display: block;
+        animation: fadeIn 0.25s ease;
+    }
+
+    .answer-title {
+        font-weight: bold;
+        color: #397051;
+        margin-bottom: 9px;
+    }
+
+    .model-answer {
+        font-size: 17px;
+        line-height: 1.7;
+        margin-bottom: 15px;
+    }
+
+    .expression-note {
+        background: white;
+        border-radius: 10px;
+        padding: 13px 15px;
+        font-size: 14px;
+        line-height: 1.6;
+    }
+
+    .expression-note strong {
+        color: #397051;
+    }
+
+    .feedback {
+        display: none;
+        margin-top: 13px;
+        font-weight: bold;
+        font-size: 14px;
+    }
+
+    .feedback.show {
+        display: block;
+    }
+
+    .feedback.good {
+        color: #397051;
+    }
+
+    .feedback.neutral {
+        color: #7b6540;
+    }
+
+    /* ClassCard */
+
+    .classcard {
+        display: none;
+    }
+
+    .classcard.active {
+        display: block;
+    }
+
+    .section-title {
+        text-align: center;
+        margin-bottom: 8px;
+    }
+
+    .section-subtitle {
+        text-align: center;
+        color: #68756d;
+        font-size: 14px;
+        margin-bottom: 22px;
+    }
+
+    .flashcard {
+        perspective: 1000px;
+        height: 280px;
+        cursor: pointer;
+        margin: 0 auto 18px;
+        max-width: 650px;
+    }
+
+    .flashcard-inner {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        transition: transform 0.5s;
+        transform-style: preserve-3d;
+    }
+
+    .flashcard.flipped .flashcard-inner {
+        transform: rotateY(180deg);
+    }
+
+    .flashcard-front,
+    .flashcard-back {
+        position: absolute;
+        inset: 0;
+        backface-visibility: hidden;
+        border-radius: 18px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 25px;
+        text-align: center;
+        box-shadow: 0 5px 20px rgba(45, 65, 52, 0.09);
+    }
+
+    .flashcard-front {
+        background: white;
+    }
+
+    .flashcard-back {
+        background: #eaf4ed;
+        transform: rotateY(180deg);
+    }
+
+    .front-label {
+        font-size: 13px;
+        color: #7b897f;
+        margin-bottom: 18px;
+    }
+
+    .expression {
+        font-size: 34px;
+        font-weight: bold;
+        color: #315d42;
+    }
+
+    .tap-hint {
+        margin-top: 20px;
+        font-size: 13px;
+        color: #7b897f;
+    }
+
+    .meaning {
+        font-size: 27px;
+        font-weight: bold;
+        color: #315d42;
+        margin-bottom: 15px;
+    }
+
+    .example {
+        font-size: 15px;
+        line-height: 1.6;
+        color: #526158;
+    }
+
+    .card-navigation {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 15px;
+        margin-top: 15px;
+    }
+
+    .card-count {
+        min-width: 70px;
+        text-align: center;
+        font-weight: bold;
+        color: #617068;
+    }
+
+    /* Quiz */
+
+    .quiz {
+        display: none;
+    }
+
+    .quiz.active {
+        display: block;
+    }
+
+    .quiz-question {
+        text-align: center;
+        font-size: 20px;
+        line-height: 1.6;
+        margin-bottom: 22px;
+    }
+
+    .quiz-expression {
+        font-size: 30px;
+        font-weight: bold;
+        color: #315d42;
+        margin: 12px 0;
+    }
+
+    .choices {
+        display: grid;
+        gap: 10px;
+    }
+
+    .choice {
+        background: white;
+        border: 2px solid #dce5df;
+        color: #304239;
+        text-align: left;
+        padding: 15px;
+        border-radius: 12px;
+        font-weight: normal;
+    }
+
+    .choice:hover {
+        border-color: #8bb49a;
+        background: #f7fbf8;
+    }
+
+    .choice.correct {
+        border-color: #4d8c68;
+        background: #e9f5ed;
+    }
+
+    .choice.wrong {
+        border-color: #c58c8c;
+        background: #fbefef;
+    }
+
+    .quiz-feedback {
+        display: none;
+        margin-top: 15px;
+        padding: 14px;
+        border-radius: 10px;
+        line-height: 1.5;
+        font-size: 14px;
+    }
+
+    .quiz-feedback.show {
+        display: block;
+    }
+
+    .quiz-feedback.correct-feedback {
+        background: #e9f5ed;
+        color: #356247;
+    }
+
+    .quiz-feedback.wrong-feedback {
+        background: #fbefef;
+        color: #854646;
+    }
+
+    /* Completion */
+
+    .completion {
+        display: none;
+        text-align: center;
+    }
+
+    .completion.active {
+        display: block;
+    }
+
+    .completion-icon {
+        font-size: 55px;
+        margin-bottom: 10px;
+    }
+
+    .completion h2 {
+        margin-bottom: 10px;
+    }
+
+    .score {
+        display: inline-block;
+        background: #e9f5ed;
+        color: #356247;
+        padding: 10px 18px;
+        border-radius: 20px;
+        font-weight: bold;
+        margin: 10px 0 20px;
+    }
+
+    .review-list {
+        text-align: left;
+        margin: 20px auto;
+        max-width: 600px;
+    }
+
+    .review-item {
+        padding: 13px 15px;
+        border-bottom: 1px solid #e4eae5;
+    }
+
+    .review-item strong {
+        color: #315d42;
+    }
+
+    .hidden {
+       
