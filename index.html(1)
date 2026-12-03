@@ -1,0 +1,755 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Building Better Study Habits</title>
+<style>
+:root {
+  --blue:#4169d8;
+  --light:#eef3ff;
+  --navy:#26365b;
+  --green:#269b73;
+  --red:#df6262;
+  --yellow:#fff3c9;
+  --bg:#f5f7fc;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  font-family:Arial,"Malgun Gothic",sans-serif;
+  background:var(--bg);
+  color:#28334d;
+  line-height:1.65;
+}
+header {
+  background:linear-gradient(120deg,#456ddd,#7899ee);
+  color:white;
+  padding:25px 18px;
+  text-align:center;
+}
+header h1 {margin:0 0 5px;font-size:25px}
+header p {margin:0;opacity:.95}
+.container {max-width:850px;margin:24px auto;padding:0 16px 45px}
+.progress-wrap {
+  background:white;padding:15px 18px;border-radius:14px;
+  margin-bottom:18px;box-shadow:0 3px 12px #26365b0c;
+}
+.progress-label {display:flex;justify-content:space-between;font-size:13px}
+.progress {height:9px;background:#e9edf6;border-radius:20px;overflow:hidden;margin-top:8px}
+.progress-bar {height:100%;background:var(--blue);width:0%;transition:.3s}
+.card {
+  background:white;border-radius:18px;padding:25px;
+  box-shadow:0 4px 16px #26365b0d;margin-bottom:18px;
+}
+h2 {font-size:22px;margin:0 0 8px;color:var(--navy)}
+h3 {font-size:17px;margin:18px 0 8px}
+.sub {color:#77819a;font-size:14px;margin-top:0}
+.step-tag {
+  display:inline-block;background:var(--light);color:var(--blue);
+  padding:5px 12px;border-radius:20px;font-size:12px;font-weight:bold;
+  margin-bottom:12px;
+}
+button {
+  border:0;border-radius:11px;padding:12px 19px;
+  font-size:15px;font-weight:bold;cursor:pointer;
+  background:var(--blue);color:white;transition:.15s;
+}
+button:hover {filter:brightness(.94);transform:translateY(-1px)}
+button:disabled {opacity:.45;cursor:not-allowed;transform:none}
+.btn-secondary {background:#e9eefb;color:var(--blue)}
+.btn-green {background:var(--green)}
+.btn-light {background:#f0f2f7;color:#46516b}
+.actions {display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.expression {
+  font-size:23px;font-weight:bold;color:var(--blue);
+  text-align:center;margin:14px 0;
+}
+.question {font-size:18px;font-weight:bold;margin:15px 0}
+.option {
+  display:block;width:100%;text-align:left;margin:9px 0;
+  padding:13px 15px;background:#f4f6fb;color:#35415d;
+  border:2px solid transparent;font-weight:normal;
+}
+.option:hover {background:#eaf0ff}
+.option.correct {border-color:var(--green);background:#e8f7f0;color:#176d4d}
+.option.wrong {border-color:var(--red);background:#fff0f0;color:#a83b3b}
+.feedback {
+  padding:13px;border-radius:10px;margin-top:14px;font-weight:bold;
+}
+.feedback.good {background:#e6f7ef;color:#16744e}
+.feedback.bad {background:#fff0f0;color:#b44343}
+.feedback.info {background:#fff5d9;color:#795c0a}
+input,textarea {
+  width:100%;padding:13px;border:2px solid #dce2ef;
+  border-radius:10px;font-size:16px;font-family:inherit;
+  margin-top:8px;
+}
+input:focus,textarea:focus {outline:none;border-color:var(--blue)}
+textarea {min-height:170px;resize:vertical}
+.material {
+  background:#f7f9ff;padding:20px;border-radius:13px;
+  font-size:16px;line-height:2;margin:15px 0;
+}
+.material strong {color:var(--blue)}
+.word-list {display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.word {
+  background:#f5f7fc;border-radius:12px;padding:13px;text-align:center;
+}
+.word b {display:block;color:var(--blue);font-size:17px}
+.word span {font-size:13px;color:#78829a}
+.flashcard {
+  background:linear-gradient(140deg,#eaf0ff,#f8f9ff);
+  border:2px solid #dce6ff;border-radius:18px;
+  min-height:210px;display:flex;flex-direction:column;
+  justify-content:center;align-items:center;text-align:center;
+  padding:25px;cursor:pointer;
+}
+.flashcard .big {font-size:27px;font-weight:bold;color:var(--blue)}
+.flashcard .meaning {font-size:21px;font-weight:bold;color:var(--green)}
+.counter {color:#8992a8;font-size:13px;margin-bottom:10px}
+.small {font-size:13px;color:#7b8499}
+.certificate {
+  border:9px double #d6b65d;padding:35px 20px;text-align:center;
+  background:#fffdf5;border-radius:8px;
+}
+.certificate h1 {color:#b38b30;font-family:Georgia,serif;font-size:32px}
+.certificate .award {font-size:48px}
+.certificate .name {
+  border-bottom:1px solid #c7ad68;display:inline-block;
+  min-width:180px;padding:8px;margin:15px;
+}
+.hidden {display:none!important}
+hr {border:0;border-top:1px solid #edf0f5;margin:20px 0}
+@media(max-width:550px) {
+  .card {padding:19px}
+  .word-list {grid-template-columns:1fr}
+  header h1 {font-size:21px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>📚 Building Better Study Habits</h1>
+  <p>Learn English Expressions Step by Step!</p>
+</header>
+
+<div class="container">
+  <div class="progress-wrap">
+    <div class="progress-label">
+      <strong id="progressText">Step 1 of 6</strong>
+      <span id="progressPercent">0%</span>
+    </div>
+    <div class="progress"><div class="progress-bar" id="progressBar"></div></div>
+  </div>
+
+  <main id="app"></main>
+</div>
+
+<script>
+const expressions = [
+ {word:"keep track of",meaning:"~을 계속 기록하다 / 파악하다",
+  example:"I keep track of how long I study."},
+ {word:"take a break",meaning:"휴식을 취하다",
+  example:"You should take a break after studying."},
+ {word:"stay away from",meaning:"~을 멀리하다 / 가까이하지 않다",
+  example:"I stay away from my phone while studying."},
+ {word:"get enough sleep",meaning:"충분한 잠을 자다",
+  example:"I try to get enough sleep every night."},
+ {word:"deal with",meaning:"~을 다루다 / 대처하다",
+  example:"She knows how to deal with stress."},
+ {word:"stick to",meaning:"~을 지키다 / 고수하다",
+  example:"I stick to my study routine."}
+];
+
+const material = [
+ "Jisoo wanted to improve her study habits before the exam period.",
+ "She began to keep track of how long she studied each day.",
+ "She also learned when to take a break instead of studying for too long.",
+ "While studying, she tried to stay away from her phone and made sure to get enough sleep.",
+ "When she felt stressed, she learned how to deal with it by taking a short walk.",
+ "After several weeks, she found it easier to stick to her new routine."
+].join(" ");
+
+const translation =
+"지수는 시험 기간이 되기 전에 자신의 공부 습관을 개선하고 싶었다. " +
+"그녀는 매일 얼마나 오래 공부하는지 기록하기 시작했다. " +
+"또한 너무 오랫동안 공부하는 대신 언제 휴식을 취해야 하는지도 배웠다. " +
+"공부하는 동안 그녀는 휴대전화를 멀리하려고 노력했고 충분히 잠을 자도록 했다. " +
+"스트레스를 받을 때면 짧은 산책을 하면서 스트레스에 대처하는 방법을 배웠다. " +
+"몇 주가 지나자 그녀는 새로운 일과를 지키는 것이 더 쉬워졌다는 것을 알게 되었다.";
+
+let step = 1;
+let flashIndex = 0;
+let flashRevealed = false;
+let preIndex = 0;
+let quizIndex = 0;
+let quizMode = "meaning";
+let quizQuestions = [];
+let reviewQuestions = [];
+let reviewIndex = 0;
+let reviewMode = "meaning";
+let currentAttempts = 0;
+let preWrong = new Set();
+let quizWrong = new Set();
+let reviewWrong = new Set();
+let reviewDone = false;
+let translationShown = false;
+let translationWritten = false;
+let certificateName = "";
+let quizResults = [];
+let reviewResults = [];
+
+const app = document.getElementById("app");
+
+function updateProgress() {
+  document.getElementById("progressText").textContent = `Step ${step} of 6`;
+  document.getElementById("progressPercent").textContent =
+    Math.round((step-1)/6*100) + "%";
+  document.getElementById("progressBar").style.width =
+    ((step-1)/6*100) + "%";
+}
+
+function goStep(n) {
+  step=n;
+  updateProgress();
+  if(n===1) showPretest();
+  if(n===2) showFlashcards();
+  if(n===3) showQuiz();
+  if(n===4) showReview();
+  if(n===5) showFinalReading();
+  if(n===6) showCertificate();
+  window.scrollTo(0,0);
+}
+
+function card(content) {
+  app.innerHTML=`<section class="card">${content}</section>`;
+}
+
+function showPretest() {
+  preIndex=0;
+  preWrong.clear();
+  renderPretest();
+}
+
+function renderPretest() {
+  if(preIndex>=expressions.length) {
+    card(`
+      <div class="step-tag">STEP 1 COMPLETED</div>
+      <h2>Pre-test Completed! 🎉</h2>
+      <p>사전 테스트가 끝났어. 이제 여섯 가지 표현을 카드로 학습해 보자.</p>
+      <p>틀린 표현: <b>${preWrong.size}개</b></p>
+      <div class="actions">
+        <button onclick="goStep(2)">Start Flashcards →</button>
+      </div>`);
+    return;
+  }
+
+  const item=expressions[preIndex];
+  const choices=makeChoices(preIndex);
+  card(`
+    <div class="step-tag">STEP 1 · MATERIAL & PRE-TEST</div>
+    <h2>Before You Learn</h2>
+    <p class="sub">지문을 읽고 각 표현의 뜻을 알고 있는지 확인해 보자.</p>
+    <div class="material">${highlightMaterial()}</div>
+    <hr>
+    <div class="counter">Question ${preIndex+1} / 6</div>
+    <div class="expression">${item.word}</div>
+    <div class="question">이 표현의 뜻은 무엇일까?</div>
+    <div id="choices">${choices.map(c=>
+      `<button class="option" onclick="answerPre('${escapeAttr(c)}')">${c}</button>`
+    ).join("")}</div>
+    <div id="feedback"></div>
+  `);
+}
+
+function highlightMaterial() {
+  let text=material;
+  expressions.forEach(e=>{
+    const escaped=e.word.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+    text=text.replace(new RegExp(escaped,'gi'),m=>`<strong>${m}</strong>`);
+  });
+  return text;
+}
+
+function makeChoices(index) {
+  const correct=expressions[index].meaning;
+  const others=expressions.filter((e,i)=>i!==index).map(e=>e.meaning);
+  const selected=others.sort(()=>Math.random()-.5).slice(0,3);
+  return [correct,...selected].sort(()=>Math.random()-.5);
+}
+
+function escapeAttr(s) {
+  return s.replace(/\\/g,"\\\\").replace(/'/g,"\\'").replace(/"/g,'&quot;');
+}
+
+function answerPre(choice) {
+  const item=expressions[preIndex];
+  const buttons=document.querySelectorAll("#choices button");
+  if(choice===item.meaning) {
+    buttons.forEach(b=>b.disabled=true);
+    document.getElementById("feedback").innerHTML=
+      `<div class="feedback good">Correct! 잘했어! ✓</div>
+       <button class="btn-green" onclick="nextPre()">Next →</button>`;
+  } else {
+    preWrong.add(preIndex);
+    buttons.forEach(b=>b.disabled=true);
+    const correctButton=[...buttons].find(b=>b.textContent===item.meaning);
+    if(correctButton) correctButton.classList.add("correct");
+    document.getElementById("feedback").innerHTML=
+      `<div class="feedback bad">Not quite! 정답은 "${item.meaning}" 이야.</div>
+       <button onclick="nextPre()">Next →</button>`;
+  }
+}
+
+function nextPre() {
+  preIndex++;
+  renderPretest();
+}
+
+function showFlashcards() {
+  flashIndex=0;
+  flashRevealed=false;
+  renderFlashcard();
+}
+
+function renderFlashcard() {
+  const item=expressions[flashIndex];
+  card(`
+    <div class="step-tag">STEP 2 · FLASHCARDS</div>
+    <h2>Learn the Expressions</h2>
+    <p class="sub">카드를 클릭해서 뜻을 확인해 보자. 예문도 소리 내어 읽어 보자!</p>
+    <div class="counter">Card ${flashIndex+1} / 6</div>
+    <div class="flashcard" onclick="flipCard()">
+      ${flashRevealed
+        ? `<div class="meaning">${item.meaning}</div>
+           <hr style="width:80%">
+           <p><b>Example</b></p><p>${item.example}</p>
+           <p class="small">Click to see the English expression</p>`
+        : `<div class="small">ENGLISH EXPRESSION</div>
+           <div class="big">${item.word}</div>
+           <p class="small">Click to reveal the meaning</p>`}
+    </div>
+    <div class="actions" style="justify-content:space-between">
+      <button class="btn-secondary" onclick="previousFlash()" ${flashIndex===0?'disabled':''}>← Previous</button>
+      <button onclick="flipCard()">${flashRevealed?'Show Expression':'Show Meaning'}</button>
+      <button onclick="nextFlash()" ${flashIndex===5?'disabled':''}>Next →</button>
+    </div>
+    ${flashIndex===5?'<div class="actions"><button class="btn-green" onclick="goStep(3)">Start Vocabulary Quiz →</button></div>':''}
+  `);
+}
+
+function flipCard() {
+  flashRevealed=!flashRevealed;
+  renderFlashcard();
+}
+function previousFlash() {
+  if(flashIndex>0) flashIndex--;
+  flashRevealed=false;
+  renderFlashcard();
+}
+function nextFlash() {
+  if(flashIndex<5) flashIndex++;
+  flashRevealed=false;
+  renderFlashcard();
+}
+
+function showQuiz() {
+  quizIndex=0;
+  quizMode="meaning";
+  quizWrong.clear();
+  quizResults=[];
+  quizQuestions=[];
+  expressions.forEach((e,i)=>{
+    quizQuestions.push({index:i,mode:"meaning"});
+    quizQuestions.push({index:i,mode:"spelling"});
+  });
+  currentAttempts=0;
+  renderQuiz();
+}
+
+function renderQuiz() {
+  if(quizIndex>=quizQuestions.length) {
+    card(`
+      <div class="step-tag">STEP 3 COMPLETED</div>
+      <h2>Vocabulary Quiz Completed! 🎉</h2>
+      <p>뜻과 철자 평가가 모두 끝났어.</p>
+      <p>틀린 표현: <b>${quizWrong.size}개</b></p>
+      <div class="actions">
+        <button onclick="goStep(4)">Go to Wrong Answer Review →</button>
+      </div>`);
+    return;
+  }
+
+  const q=quizQuestions[quizIndex];
+  const item=expressions[q.index];
+  currentAttempts=0;
+
+  if(q.mode==="meaning") {
+    const choices=makeChoices(q.index);
+    card(`
+      <div class="step-tag">STEP 3 · VOCABULARY QUIZ</div>
+      <h2>Meaning Quiz</h2>
+      <div class="counter">Question ${quizIndex+1} / 12</div>
+      <div class="question">What does this expression mean?</div>
+      <div class="expression">${item.word}</div>
+      <div id="choices">${choices.map(c=>
+        `<button class="option" onclick="answerQuizMeaning('${escapeAttr(c)}')">${c}</button>`
+      ).join("")}</div>
+      <div id="feedback"></div>
+    `);
+  } else {
+    card(`
+      <div class="step-tag">STEP 3 · VOCABULARY QUIZ</div>
+      <h2>Spelling Quiz</h2>
+      <div class="counter">Question ${quizIndex+1} / 12</div>
+      <div class="question">다음 뜻에 맞는 영어 표현을 정확하게 입력해 보자.</div>
+      <div class="expression" style="font-size:20px">${item.meaning}</div>
+      <input id="spellInput" placeholder="Type the English expression" autocomplete="off">
+      <div class="actions">
+        <button onclick="answerSpelling()">Check Answer</button>
+      </div>
+      <div id="feedback"></div>
+    `);
+    document.getElementById("spellInput").addEventListener("keydown",e=>{
+      if(e.key==="Enter") answerSpelling();
+    });
+  }
+}
+
+function answerQuizMeaning(choice) {
+  const q=quizQuestions[quizIndex];
+  const item=expressions[q.index];
+  const buttons=document.querySelectorAll("#choices button");
+  if(choice===item.meaning) {
+    buttons.forEach(b=>b.disabled=true);
+    quizResults.push(true);
+    document.getElementById("feedback").innerHTML=
+      `<div class="feedback good">Correct! 정답이야. ✓</div>
+       <button class="btn-green" onclick="nextQuiz()">Next →</button>`;
+  } else {
+    currentAttempts++;
+    if(currentAttempts===1) {
+      document.getElementById("feedback").innerHTML=
+        `<div class="feedback info">한 번 더 도전해 보자! You have one more chance.</div>`;
+    } else {
+      quizWrong.add(q.index);
+      buttons.forEach(b=>b.disabled=true);
+      const correct=[...buttons].find(b=>b.textContent===item.meaning);
+      if(correct) correct.classList.add("correct");
+      quizResults.push(false);
+      document.getElementById("feedback").innerHTML=
+        `<div class="feedback bad">정답: ${item.meaning}</div>
+         <button onclick="nextQuiz()">Next →</button>`;
+    }
+  }
+}
+
+function answerSpelling() {
+  const q=quizQuestions[quizIndex];
+  const item=expressions[q.index];
+  const input=document.getElementById("spellInput");
+  if(!input) return;
+  const answer=input.value.trim().toLowerCase().replace(/\s+/g," ");
+  if(answer===item.word.toLowerCase()) {
+    input.disabled=true;
+    quizResults.push(true);
+    document.getElementById("feedback").innerHTML=
+      `<div class="feedback good">Excellent! Spelling is correct. ✓</div>
+       <button class="btn-green" onclick="nextQuiz()">Next →</button>`;
+  } else {
+    currentAttempts++;
+    if(currentAttempts===1) {
+      document.getElementById("feedback").innerHTML=
+        `<div class="feedback info">Try again! 철자를 다시 확인해 봐.</div>`;
+    } else {
+      quizWrong.add(q.index);
+      input.disabled=true;
+      quizResults.push(false);
+      document.getElementById("feedback").innerHTML=
+        `<div class="feedback bad">정답: <b>${item.word}</b></div>
+         <button onclick="nextQuiz()">Next →</button>`;
+    }
+  }
+}
+
+function nextQuiz() {
+  quizIndex++;
+  renderQuiz();
+}
+
+function showReview() {
+  reviewIndex=0;
+  reviewWrong.clear();
+  reviewResults=[];
+  reviewQuestions=[];
+  const missed=[...new Set([...preWrong,...quizWrong])];
+  missed.forEach(i=>{
+    reviewQuestions.push({index:i,mode:"meaning"});
+    reviewQuestions.push({index:i,mode:"spelling"});
+  });
+  reviewDone=false;
+  if(reviewQuestions.length===0) {
+    card(`
+      <div class="step-tag">STEP 4 · WRONG ANSWER REVIEW</div>
+      <h2>Perfect! 🌟</h2>
+      <p>틀린 문제가 없어! 모든 표현을 잘 이해하고 있어.</p>
+      <div class="actions">
+        <button onclick="goStep(5)">Continue to Final Reading →</button>
+      </div>`);
+    return;
+  }
+  renderReview();
+}
+
+function renderReview() {
+  if(reviewIndex>=reviewQuestions.length) {
+    reviewDone=true;
+    card(`
+      <div class="step-tag">STEP 4 COMPLETED</div>
+      <h2>Review Completed! 💪</h2>
+      <p>틀렸던 문제를 다시 확인했어.</p>
+      <p>재시험 문제 수: <b>${reviewQuestions.length}개</b></p>
+      <p>재시험에서 다시 틀린 표현: <b>${reviewWrong.size}개</b></p>
+      <div class="actions">
+        <button onclick="goStep(5)">Continue to Final Reading →</button>
+      </div>`);
+    return;
+  }
+
+  const q=reviewQuestions[reviewIndex];
+  const item=expressions[q.index];
+  currentAttempts=0;
+
+  if(q.mode==="meaning") {
+    const choices=makeChoices(q.index);
+    card(`
+      <div class="step-tag">STEP 4 · WRONG ANSWER REVIEW</div>
+      <h2>Try Again!</h2>
+      <p class="sub">이전에 틀렸던 표현을 다시 확인해 보자.</p>
+      <div class="counter">Review ${reviewIndex+1} / ${reviewQuestions.length}</div>
+      <div class="expression">${item.word}</div>
+      <div class="question">이 표현의 뜻은 무엇일까?</div>
+      <div id="choices">${choices.map(c=>
+        `<button class="option" onclick="answerReview('${escapeAttr(c)}')">${c}</button>`
+      ).join("")}</div>
+      <div id="feedback"></div>
+    `);
+  } else {
+    card(`
+      <div class="step-tag">STEP 4 · WRONG ANSWER REVIEW</div>
+      <h2>Spelling Review</h2>
+      <div class="counter">Review ${reviewIndex+1} / ${reviewQuestions.length}</div>
+      <div class="question">다음 뜻에 해당하는 영어 표현을 입력해 보자.</div>
+      <div class="expression" style="font-size:19px">${item.meaning}</div>
+      <input id="reviewInput" placeholder="Type the expression">
+      <div class="actions"><button onclick="answerReviewSpelling()">Check Answer</button></div>
+      <div id="feedback"></div>
+    `);
+    document.getElementById("reviewInput").addEventListener("keydown",e=>{
+      if(e.key==="Enter") answerReviewSpelling();
+    });
+  }
+}
+
+function answerReview(choice) {
+  const q=reviewQuestions[reviewIndex];
+  const item=expressions[q.index];
+  const buttons=document.querySelectorAll("#choices button");
+  if(choice===item.meaning) {
+    buttons.forEach(b=>b.disabled=true);
+    reviewResults.push(true);
+    document.getElementById("feedback").innerHTML=
+      `<div class="feedback good">Correct! 잘했어!</div>
+       <button class="btn-green" onclick="nextReview()">Next →</button>`;
+  } else {
+    currentAttempts++;
+    if(currentAttempts===1) {
+      document.getElementById("feedback").innerHTML=
+        `<div class="feedback info">한 번 더 생각해 보자!</div>`;
+    } else {
+      reviewWrong.add(q.index);
+      buttons.forEach(b=>b.disabled=true);
+      const correct=[...buttons].find(b=>b.textContent===item.meaning);
+      if(correct) correct.classList.add("correct");
+      reviewResults.push(false);
+      document.getElementById("feedback").innerHTML=
+        `<div class="feedback bad">정답: ${item.meaning}</div>
+         <button onclick="nextReview()">Next →</button>`;
+    }
+  }
+}
+
+function answerReviewSpelling() {
+  const q=reviewQuestions[reviewIndex];
+  const item=expressions[q.index];
+  const input=document.getElementById("reviewInput");
+  const answer=input.value.trim().toLowerCase().replace(/\s+/g," ");
+  if(answer===item.word.toLowerCase()) {
+    input.disabled=true;
+    reviewResults.push(true);
+    document.getElementById("feedback").innerHTML=
+      `<div class="feedback good">Correct spelling! ✓</div>
+       <button class="btn-green" onclick="nextReview()">Next →</button>`;
+  } else {
+    currentAttempts++;
+    if(currentAttempts===1) {
+      document.getElementById("feedback").innerHTML=
+        `<div class="feedback info">한 번 더 도전해 봐!</div>`;
+    } else {
+      reviewWrong.add(q.index);
+      input.disabled=true;
+      reviewResults.push(false);
+      document.getElementById("feedback").innerHTML=
+        `<div class="feedback bad">정답: <b>${item.word}</b></div>
+         <button onclick="nextReview()">Next →</button>`;
+    }
+  }
+}
+
+function nextReview() {
+  reviewIndex++;
+  renderReview();
+}
+
+function showFinalReading() {
+  translationShown=false;
+  translationWritten=false;
+  card(`
+    <div class="step-tag">STEP 5 · FINAL READING & TRANSLATION</div>
+    <h2>Read & Translate! 📝</h2>
+    <p class="sub">마지막 단계야! 지문 전체의 의미를 파악하고 한국어로 해석해 보자.</p>
+
+    <div class="material">
+      <b>Building Better Study Habits</b><br><br>
+      ${material}
+    </div>
+
+    <h3>✏️ Your Translation</h3>
+    <p>위 지문 전체를 한국어로 해석해 보자. 문장의 의미를 정확하게 파악하는 것이 목표야.</p>
+    <textarea id="translationInput" placeholder="여기에 지문 전체의 한국어 해석을 작성하세요..."></textarea>
+
+    <div class="actions">
+      <button onclick="revealTranslation()">해석 확인하기</button>
+    </div>
+    <div id="translationFeedback"></div>
+    <div id="modelTranslation" class="hidden"></div>
+  `);
+}
+
+function revealTranslation() {
+  const input=document.getElementById("translationInput");
+  if(!input.value.trim()) {
+    document.getElementById("translationFeedback").innerHTML=
+      `<div class="feedback info">먼저 지문을 해석해 보자! 한 문장씩 작성해도 좋아.</div>`;
+    input.focus();
+    return;
+  }
+
+  translationWritten=true;
+  translationShown=true;
+  document.getElementById("translationFeedback").innerHTML=
+    `<div class="feedback good">Great effort! 이제 모범 해석과 비교해 보자.</div>`;
+
+  document.getElementById("modelTranslation").classList.remove("hidden");
+  document.getElementById("modelTranslation").innerHTML=`
+    <hr>
+    <h3>📖 Model Korean Translation</h3>
+    <div class="material">${translation}</div>
+    <p class="small">자신의 해석과 비교하면서 빠뜨린 내용이나 의미가 다른 부분이 있는지 확인해 보자.</p>
+    <div class="actions">
+      <button class="btn-green" onclick="goStep(6)">Complete Learning →</button>
+    </div>
+  `;
+}
+
+function showCertificate() {
+  card(`
+    <div class="step-tag">STEP 6 · COMPLETION</div>
+    <h2>Congratulations! 🎉</h2>
+    <p class="sub">모든 학습 활동을 완료했어!</p>
+    <label for="studentName"><b>Enter your name</b></label>
+    <input id="studentName" placeholder="Your name" value="${certificateName}">
+    <div class="actions">
+      <button onclick="makeCertificate()">Get My Certificate 🏆</button>
+    </div>
+    <div id="certificateArea" style="margin-top:22px"></div>
+  `);
+}
+
+function makeCertificate() {
+  certificateName=document.getElementById("studentName").value.trim();
+  if(!certificateName) {
+    alert("이름을 입력해 주세요!");
+    return;
+  }
+
+  document.getElementById("certificateArea").innerHTML=`
+    <div class="certificate" id="printCertificate">
+      <div class="award">🏆</div>
+      <h1>Certificate of Achievement</h1>
+      <p>This certificate is proudly presented to</p>
+      <div class="name"><b>${safeText(certificateName)}</b></div>
+      <p>For successfully completing</p>
+      <h2>Building Better Study Habits</h2>
+      <p>and learning all six English expressions!</p>
+      <hr>
+      <p><b>Keep learning and keep growing!</b></p>
+      <p style="color:#a48a4c;font-size:13px">English Learning Activity · 2026</p>
+    </div>
+    <div class="actions">
+      <button onclick="window.print()">Print Certificate 🖨️</button>
+      <button class="btn-secondary" onclick="location.reload()">Start Again ↻</button>
+    </div>
+  `;
+}
+
+function safeText(s) {
+  return s.replace(/[&<>"']/g,c=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",
+    '"':"&quot;","'":"&#39;"
+  }[c]));
+}
+
+function startApp() {
+  updateProgress();
+  card(`
+    <div class="step-tag">WELCOME!</div>
+    <h2>Ready to Improve Your Study Habits?</h2>
+    <p>Welcome to your English vocabulary learning activity!</p>
+    <p>오늘은 공부 습관과 관련된 6개의 유용한 영어 표현을 배울 거야.</p>
+    <div class="word-list">
+      ${expressions.map(e=>`
+        <div class="word">
+          <b>${e.word}</b>
+          <span>Target Expression</span>
+        </div>
+      `).join("")}
+    </div>
+    <div class="material">
+      <b>Learning Goals</b><br>
+      ✓ Understand six useful expressions<br>
+      ✓ Learn their meanings and spelling<br>
+      ✓ Understand the whole reading passage
+    </div>
+    <button onclick="goStep(1)">Start Learning →</button>
+  `);
+}
+
+startApp();
+</script>
+
+<style>
+@media print {
+  body * {visibility:hidden}
+  #printCertificate,#printCertificate * {visibility:visible}
+  #printCertificate {
+    position:absolute;left:0;top:0;width:100%;
+  }
+}
+</style>
+
+</body>
+</html>
